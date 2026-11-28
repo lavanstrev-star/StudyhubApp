@@ -1,116 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grades 4–8 Reading App</title>
-<style>
-  body { font-family: sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 16px; line-height: 1.7; }
-  .box { max-width: 800px; margin: 0 auto 18px; background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  h1 { color: #2563eb; text-align: center; font-size: 1.5rem; margin: 0 0 14px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .tabs button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: bold; cursor: pointer; }
-  .tabs button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  .marker-tag { display: inline-block; color: #dc2626; font-family: monospace; font-weight: bold; font-size: 0.85rem; background: #fef2f2; border: 1px solid #fecaca; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
-  .vocab { background: #fef08a; border-bottom: 2px dashed #ca8a04; padding: 0 4px; font-weight: bold; cursor: pointer; }
-  #defBox { display: none; background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-top: 14px; border-radius: 6px; }
-  .q { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
-  .opt { display: block; padding: 8px 12px; margin: 6px 0; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; }
-  .ok { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: bold; }
-  .no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .btn { background: #2563eb; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadQuest: Grades 4–8 Interactive Reading App</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #0ea5e9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --vocab-bg: #fef08a;
+      --vocab-border: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Grade Selector Tabs */
+    .grade-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .grade-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grade-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grade-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .illustration-box {
+      width: 100%;
+      height: 240px;
+      background: #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .illustration-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-content {
+      padding: 28px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: #eef2ff;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .story-title {
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .story-text p {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    /* Interactive Vocabulary Highlight */
+    .vocab-word {
+      background-color: var(--vocab-bg);
+      border-bottom: 2px dashed var(--vocab-border);
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .vocab-word:hover {
+      background-color: #fde047;
+    }
+
+    .vocab-popup {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .vocab-popup.show {
+      display: block;
+    }
+
+    .vocab-popup strong {
+      color: #fde047;
+      font-size: 1.05rem;
+    }
+
+    /* Vocabulary List Box */
+    .vocab-bank {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .vocab-bank h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .vocab-item {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      padding: 28px;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .quiz-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .question-block {
+      margin-bottom: 22px;
+    }
+
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .option-label.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-label.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .score-banner {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
 
-<div class="box">
-  <h1>Interactive Reading Hub (Grades 4–8)</h1>
-  <div class="tabs" id="tabs">
-    <button class="active" onclick="load(0)">Grade 4</button>
-    <button onclick="load(1)">Grade 5</button>
-    <button onclick="load(2)">Grade 6</button>
-    <button onclick="load(3)">Grade 7</button>
-    <button onclick="load(4)">Grade 8</button>
-  </div>
-</div>
+<div class="container">
+  <header>
+    <h1>ReadQuest (Grades 4–8)</h1>
+    <p>Select your grade level, click highlighted words for definitions, and complete the quiz.</p>
+  </header>
 
-<!-- PASSAGE -->
-<div class="box">
-  <div class="marker-tag">&lt;!-- PASSAGE --&gt;</div><br>
-  <small id="meta" style="color:#64748b;font-weight:bold;"></small>
-  <h2 id="title" style="margin:6px 0 14px;"></h2>
-  <div id="text"></div>
-  <div id="defBox"></div>
-</div>
+  <div class="grade-tabs" id="gradeTabs"></div>
 
-<!-- FORM -->
-<div class="box">
-  <div class="marker-tag">&lt;!-- FORM --&gt;</div>
-  <h3 style="margin:4px 0 14px;">Comprehension Check</h3>
-  <div id="quiz"></div>
-  <button class="btn" onclick="check()">Check Answers</button>
-  <p id="score" style="font-weight:bold;margin-top:12px;font-size:1.1rem;"></p>
+  <main class="card" id="appCard">
+    <div class="illustration-box" id="storyImage"></div>
+
+    <div class="story-content">
+      <div class="meta-bar">
+        <span class="badge" id="storyGenre"></span>
+        <span id="readingTime"></span>
+      </div>
+      <h2 class="story-title" id="storyTitle"></h2>
+
+      <div class="vocab-popup" id="vocabPopup">
+        <strong id="popupWord"></strong>: <span id="popupDef"></span>
+      </div>
+
+      <div class="story-text" id="storyText"></div>
+
+      <div class="vocab-bank">
+        <h3>Key Vocabulary (Click any highlighted word in the story or review below)</h3>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </div>
+
+    <section class="quiz-section">
+      <h2>Comprehension Check</h2>
+      <div id="quizContainer"></div>
+      <button class="submit-btn" id="submitQuizBtn">Check Answers</button>
+      <div class="score-banner" id="scoreBanner"></div>
+    </section>
+  </main>
 </div>
 
 <script>
-const data = [
-  /* <!-- PASSAGE --> GRADE 4 (1 Paragraph, 4 Questions) */
-  {
-    g: "GRADE 4 • NATURE & SCIENCE (1 PARAGRAPH)",
-    t: "The Secret Life of Honeybees",
-    p: [
-      "Inside every busy beehive, thousands of honeybees work together like a well-organized city, led by a single queen bee who lays eggs so the <span class='vocab' onclick='def(\"Colony: A large group of insects or animals living closely together.\")'>colony</span> continues to grow. Female worker bees clean the wax cells, feed young larvae, and fly miles away to gather sweet <span class='vocab' onclick='def(\"Nectar: A sugary liquid produced inside flowers that attracts insects.\")'>nectar</span> from blooming flowers, performing a figure-eight 'waggle dance' to show others where the best blossoms are before fanning the nectar with their wings until it thickens into winter honey."
-    ],
-    /* <!-- FORM --> GRADE 4 (4 Questions) */
-    q: [
-      ["What is the main job of the queen bee?", ["To gather nectar from flowers", "To lay eggs so the colony grows", "To fan nectar with her wings"], 1],
-      ["What do worker bees collect from blooming flowers?", ["Sweet nectar", "Wax cells", "Dry leaves"], 0],
-      ["How does a bee show others where to find good flowers?", ["By buzzing loudly at the door", "By leaving a trail of honey", "By performing a figure-eight waggle dance"], 2],
-      ["How do bees turn nectar into thick honey for winter?", ["By fanning it with their wings", "By mixing it with soil", "By storing it outside the hive"], 0]
-    ]
-  },
+  const readingData = {
+    4: {
+      gradeLabel: "Grade 4",
+      genre: "Nature & Science",
+      readTime: "3 min read",
+      title: "The Secret Life of Honeybees",
+      svg: `<svg viewBox="0 0 800 260" xmlns="http://w3.org">
+              <defs>
+                <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd"/>
+                  <stop offset="100%" stop-color="#fef9c3"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="260" fill="url(#sky4)"/>
+              <circle cx="680" cy="60" r="35" fill="#facc15"/>
+              <!-- Honeycomb hexagons -->
+              <g fill="#f59e0b" opacity="0.25" stroke="#d97706" stroke-width="3">
+                <polygon points="100,40 130,23 160,40 160,75 130,92 100,75"/>
+                <polygon points="160,40 190,23 220,40 220,75 190,92 160,75"/>
+                <polygon points="130,92 160,75 190,92 190,127 160,144 130,127"/>
+              </g>
+              <!-- Flower -->
+              <rect x="245" y="150" width="10" height="110" fill="#16a34a"/>
+              <circle cx="250" cy="140" r="28" fill="#f43f5e"/>
+              <circle cx="250" cy="140" r="12" fill="#facc15"/>
+              <!-- Cute Bee -->
+              <ellipse cx="440" cy="125" rx="45" ry="30" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
+              <path d="M425 97 L425 153 M445 96 L445 154 M465 102 L465 148" stroke="#1e293b" stroke-width="6"/>
+              <ellipse cx="430" cy="88" rx="18" ry="12" fill="#ffffff" opacity="0.85" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="405" cy="118" r="4" fill="#1e293b"/>
+              <path d="M395 110 Q380 95 375 100" fill="none" stroke="#1e293b" stroke-width="3"/>
+            </svg>`,
+      paragraphs: [
+        "Inside a busy beehive, thousands of honeybees work together like a well-organized city. Every bee has an important job to keep the {colony} healthy and safe.",
+        "Worker bees fly from flower to flower collecting sweet liquid called {nectar}. While they drink, yellow dust called {pollen} sticks to their fuzzy legs. When they visit the next flower, some of that dust rubs off, helping plants grow seeds and fruit.",
+        "Back at the hive, bees fan their wings rapidly to dry the nectar until it turns into thick, golden honey. They even communicate where the best flowers are by performing a special figure-eight movement known as the waggle dance!"
+      ],
+      vocab: {
+        colony: "A large group of insects or animals living closely together.",
 
-  /* <!-- PASSAGE --> GRADE 5 (2 Paragraphs, 5 Questions) */
-  {
-    g: "GRADE 5 • HISTORICAL ADVENTURE (2 PARAGRAPHS)",
-    t: "Lanterns Across the Harbor",
-    p: [
-      "In the autumn of 1777, twelve-year-old Clara lived in a coastal fishing village where British warships patrolled the dark harbor every night while her father secretly ferried food and medicine to the Continental Army. One foggy evening, Clara spotted two unfamiliar warships anchoring across the narrow channel, realizing her father would sail straight into a naval <span class='vocab' onclick='def(\"Blockade: Sealing off a port or area to stop ships and supplies from entering or leaving.\")'>blockade</span> when he returned at midnight.",
-      "Knowing she could not reach the docks in time, Clara raced up to the attic window overlooking the bay, lit a brass oil lantern, and used a heavy wool blanket to flash the light three times, pause, and flash it twice—their secret family signal for danger. After twenty tense minutes of darkness, a tiny pinpoint of light flickered twice from the distant cove, confirming her father had seen the warning and steered safely toward a hidden inlet."
-    ],
-    /* <!-- FORM --> GRADE 5 (5 Questions) */
-    q: [
-      ["What secret work did Clara's father do at night?", ["He repaired British ships", "He ferried food and medicine to the Continental Army", "He built coastal lighthouses"], 1],
-      ["Why was Clara alarmed when she looked at the channel?", ["Two enemy warships had anchored in her father's path", "A hurricane was hitting the village", "Her father's boat had lost its sails"], 0],
-      ["Where did Clara go to send her warning signal?", ["To the end of the wooden docks", "To the attic window overlooking the bay", "To the village church tower"], 1],
-      ["How did Clara create the flashing danger code?", ["By opening and closing wooden shutters", "By lighting three separate campfires", "By covering and uncovering a brass lantern with a wool blanket"], 2],
-      ["How did Clara know her father received the warning?", ["A faint light flickered twice back from the cove", "He shouted across the water", "The warships immediately sailed away"], 0]
-    ]
-  },
-
-  /* <!-- PASSAGE --> GRADE 6 (3 Paragraphs, 6 Questions) */
-  {
-    g: "GRADE 6 • EARTH SCIENCE (3 PARAGRAPHS)",
-    t: "Cities Beneath the Canopy",
-    p: [
-      "Tropical rainforests cover less than six percent of Earth's land surface, yet scientists estimate they are home to more than half of the world's plant and animal species. Biologists organize these towering ecosystems into four distinct vertical layers, each shaped by different levels of sunlight, moisture, and wind.",
-      "At the very top, giant trees poke through the main <span class='vocab' onclick='def(\"Canopy: The high, leafy roof formed by the tops of closely spaced trees in a forest.\")'>canopy</span> into the emergent layer, enduring blazing heat and strong gusts. Directly below lies the dense canopy—a thick green roof sixty to ninety feet above the ground where toucans, sloths, and tree frogs find abundant fruit and shelter—followed by the shadowy understory, where shrubs grow wide leaves to catch stray beams of light.",
-      "Down on the dark forest floor, less than two percent of sunlight penetrates the thick leaves above, yet the ground is remarkably active. Millions of <span class='vocab' onclick='def(\"Decomposers: Organisms like fungi and bacteria that break down dead plants and animals into nutrients.\")'>decomposers</span>, including fungi, termites, and beetles, rapidly break down fallen leaves and branches, recycling vital nutrients back into the shallow soil to nourish the towering trees overhead."
-    ],
-    /* <!-- FORM --> GRADE 6 (6 Questions) */
-    q: [
-      ["How much of Earth's land surface do tropical rainforests cover?", ["Less than six percent", "More than half", "About twenty-five percent"], 0],
-      ["Roughly what share of the world's species live in tropical rainforests?", ["Less than two percent", "Exactly ten percent", "More than half"], 2],
-      ["Which rainforest layer experiences the strongest winds and brightest sun?", ["The emergent layer", "The understory", "The forest floor"], 0],
-      ["Why do plants in the understory grow wide leaves?", ["To store heavy rainwater", "To catch stray beams of sunlight", "To shield animals from wind"], 1],
-      ["How much sunlight reaches the rainforest floor?", ["About fifty percent", "Twenty percent", "Less than two percent"], 2],
-      ["How do decomposers support the rainforest ecosystem?", ["They recycle dead leaves and branches into nutrients for the soil", "They carry fruit up into the canopy", "They block sunlight from drying the ground"], 0]
-    ]
-  },
-
-  /* <!-- PASSAGE --> GRADE 7 (3 Paragraphs, 6 Questions) */
-  {
-    g: "GRADE 7 • DIGITAL LITERACY (3 PARAGRAPHS)",
-    t: "The Algorithms Behind Your Feed",
-    p: [
-      "Every time you open a video platform or social media app, an invisible mathematical system decides what appears on your screen first. These systems, called recommendation <span class='vocab' onclick='def(\"Algorithms: Step-by-step sets of rules or instructions that computers use to solve problems or make decisions.\")'>algorithms</span>, analyze thousands of data signals in milliseconds to rank posts.",
