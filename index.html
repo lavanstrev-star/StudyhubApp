@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grades 4–8 Reading App</title>
 <style>
-  body { font-family: sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 16px; line-height: 1.6; }
-  .box { max-width: 750px; margin: 0 auto 16px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
-  h1 { color: #2563eb; text-align: center; font-size: 1.5rem; margin: 0 0 12px; }
+  body { font-family: sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 16px; line-height: 1.7; }
+  .box { max-width: 800px; margin: 0 auto 18px; background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  h1 { color: #2563eb; text-align: center; font-size: 1.5rem; margin: 0 0 14px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .tabs button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: bold; cursor: pointer; }
   .tabs button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .marker-tag { display: inline-block; color: #dc2626; font-family: monospace; font-weight: bold; font-size: 0.85rem; background: #fef2f2; border: 1px solid #fecaca; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
   .vocab { background: #fef08a; border-bottom: 2px dashed #ca8a04; padding: 0 4px; font-weight: bold; cursor: pointer; }
   #defBox { display: none; background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-top: 14px; border-radius: 6px; }
-  .q { margin-bottom: 14px; }
-  .opt { display: block; padding: 8px 12px; margin: 5px 0; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; }
+  .q { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+  .opt { display: block; padding: 8px 12px; margin: 6px 0; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; }
   .ok { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: bold; }
   .no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -33,86 +34,87 @@
   </div>
 </div>
 
+<!-- PASSAGE -->
 <div class="box">
+  <div class="marker-tag">&lt;!-- PASSAGE --&gt;</div><br>
   <small id="meta" style="color:#64748b;font-weight:bold;"></small>
-  <h2 id="title" style="margin:6px 0 12px;"></h2>
+  <h2 id="title" style="margin:6px 0 14px;"></h2>
   <div id="text"></div>
   <div id="defBox"></div>
 </div>
 
+<!-- FORM -->
 <div class="box">
-  <h3 style="margin-top:0;">Comprehension Check</h3>
+  <div class="marker-tag">&lt;!-- FORM --&gt;</div>
+  <h3 style="margin:4px 0 14px;">Comprehension Check</h3>
   <div id="quiz"></div>
   <button class="btn" onclick="check()">Check Answers</button>
-  <p id="score" style="font-weight:bold;margin-top:12px;"></p>
+  <p id="score" style="font-weight:bold;margin-top:12px;font-size:1.1rem;"></p>
 </div>
 
 <script>
 const data = [
-  { g: "GRADE 4 • SCIENCE", t: "The Secret Life of Honeybees",
-    p: ["Inside a beehive, thousands of bees work like a city. At the center of this <span class='vocab' onclick='def(\"Colony: A large group of insects living closely together.\")'>colony</span> is one queen bee who lays all the eggs.",
-        "Worker bees collect sweet <span class='vocab' onclick='def(\"Nectar: A sugary liquid made inside flowers.\")'>nectar</span> from flowers and perform a 'waggle dance' to show others where to fly. They fan the nectar with their wings until it thickens into honey for winter."],
-    q: [["What is the queen bee's main job?", ["Collect nectar", "Lay eggs", "Do the waggle dance"], 1],
-        ["How do scout bees share flower locations?", ["Buzzing loudly", "Leaving honey trails", "Performing a waggle dance"], 2]] },
-  { g: "GRADE 5 • HISTORY", t: "Lanterns Across the Harbor",
-    p: ["In 1777, twelve-year-old Clara spotted enemy warships anchoring near her coastal town. Her father was sailing home with supplies and would hit a <span class='vocab' onclick='def(\"Blockade: Sealing off a place to stop ships or people from entering.\")'>blockade</span> unless warned.",
-        "From the attic window, Clara used a wool blanket and brass lantern to flash their secret danger signal. Twenty minutes later, a faint light flashed back from the cove—her father was safe."],
-    q: [["Why was Clara worried?", ["A storm was coming", "Her father was sailing into enemy ships", "Her lantern broke"], 1],
-        ["How did Clara warn her father?", ["Flashed a secret lantern signal", "Rang the church bell", "Rowed out in a boat"], 0]] },
-  { g: "GRADE 6 • EARTH SCIENCE", t: "Cities Beneath the Canopy",
-    p: ["Tropical rainforests hold over half of Earth's species. At the top, giant trees form a leafy <span class='vocab' onclick='def(\"Canopy: The high, leafy roof formed by treetops in a forest.\")'>canopy</span> where toucans and sloths live.",
-        "Less than two percent of sunlight reaches the dark forest floor, where fungi and beetles recycle fallen leaves back into nutrients for the soil."],
-    q: [["How much sunlight reaches the forest floor?", ["Over half", "About fifty percent", "Less than two percent"], 2],
-        ["What do fungi and beetles do on the forest floor?", ["Recycle nutrients into the soil", "Block the sunlight", "Build nests in the canopy"], 0]] },
-  { g: "GRADE 7 • TECHNOLOGY", t: "The Algorithms Behind Your Feed",
-    p: ["Social media apps use recommendation <span class='vocab' onclick='def(\"Algorithms: Step-by-step computer rules used to solve problems or make choices.\")'>algorithms</span> to decide what appears on your screen first based on watch time, pauses, and comments.",
-        "While helpful for finding hobbies, experts warn this can trap users in an <span class='vocab' onclick='def(\"Echo chamber: Only seeing ideas and opinions that already match your own.\")'>echo chamber</span> of similar viewpoints."],
-    q: [["How do algorithms pick what you see?", ["By tracking watch time and comments", "By showing posts in time order", "By reading like a human"], 0],
-        ["What is an echo chamber?", ["A louder phone speaker", "Only seeing viewpoints similar to your own", "A faster internet connection"], 1]] },
-  { g: "GRADE 8 • BIOGRAPHY", t: "Ada Lovelace and the Analytical Engine",
-    p: ["In 1833, mathematician Ada Lovelace studied Charles Babbage's Analytical Engine. She realized that through <span class='vocab' onclick='def(\"Abstraction: Representing complex ideas using general symbols or numbers.\")'>abstraction</span>, numbers could stand for music or letters—not just math.",
-        "Her 1843 notes included a step-by-step sequence to calculate Bernoulli numbers, recognized today as the world's first computer program."],
-    q: [["What did Ada Lovelace realize about the Analytical Engine?", ["It could process symbols and music, not just numbers", "It needed electricity", "It was too small to work"], 0],
-        ["Why are her 1843 notes famous?", ["They contain the first computer program", "They invented the steam engine", "They proved math was obsolete"], 0]] }
-];
+  /* <!-- PASSAGE --> GRADE 4 */
+  {
+    g: "GRADE 4 • NATURE & SCIENCE",
+    t: "The Secret Life of Honeybees",
+    p: [
+      "Inside every busy beehive, up to sixty thousand honeybees work together like a well-organized city. At the center of this <span class='vocab' onclick='def(\"Colony: A large group of insects or animals living closely together.\")'>colony</span> is a single queen bee, who is larger than all the others and lays up to two thousand eggs a day so the hive stays strong.",
+      "Most of the other bees in the hive are female worker bees. Young workers stay inside to clean wax cells, guard the entrance, and feed the tiny white larvae. Older workers fly up to three miles away to gather sweet <span class='vocab' onclick='def(\"Nectar: A sugary liquid produced inside flowers that attracts insects.\")'>nectar</span> and yellow pollen from blooming flowers.",
+      "When a scout bee discovers a rich patch of flowers, she flies back to the hive and performs a special figure-eight movement called the 'waggle dance.' The angle and speed of her dance tell the other bees the exact direction and distance to the flowers.",
+      "Once the nectar is brought back, house bees pass it from mouth to mouth and fan it with their wings until extra water evaporates. It thickens into golden honey, which is sealed inside wax honeycombs to feed the entire hive during cold winter months."
+    ],
+    /* <!-- FORM --> GRADE 4 */
+    q: [
+      ["What is the main job of the queen bee?", ["To gather nectar from flowers", "To lay eggs so the hive grows", "To guard the hive entrance"], 1],
+      ["What do young worker bees do inside the hive?", ["Clean cells and feed larvae", "Perform the waggle dance", "Fly three miles for pollen"], 0],
+      ["How does a scout bee show others where flowers are?", ["By buzzing loudly at the door", "By leaving a trail of honey", "By doing a figure-eight waggle dance"], 2],
+      ["How do bees turn watery nectar into thick honey?", ["By fanning it with their wings", "By mixing it with flower petals", "By heating it in the sun"], 0],
+      ["Why do honeybees store honey inside wax combs?", ["To attract new queen bees", "To have food during winter", "To make the hive heavier"], 1]
+    ]
+  },
 
-let cur = 0;
-function def(text) {
-  const b = document.getElementById("defBox");
-  b.style.display = "block";
-  b.textContent = text;
-}
-function load(i) {
-  cur = i;
-  document.querySelectorAll("#tabs button").forEach((b, idx) => b.classList.toggle("active", idx === i));
-  document.getElementById("defBox").style.display = "none";
-  document.getElementById("score").textContent = "";
-  const s = data[i];
-  document.getElementById("meta").textContent = s.g;
-  document.getElementById("title").textContent = s.t;
-  document.getElementById("text").innerHTML = s.p.map(x => `<p>${x}</p>`).join("");
-  document.getElementById("quiz").innerHTML = s.q.map((item, qi) =>
-    `<div class="q"><b>${qi+1}. ${item[0]}</b>` +
-    item[1].map((opt, oi) => `<label class="opt" id="q${qi}o${oi}"><input type="radio" name="q${qi}" value="${oi}"> ${opt}</label>`).join("") +
-    `</div>`
-  ).join("");
-}
-function check() {
-  const s = data[cur];
-  let pts = 0;
-  s.q.forEach((item, qi) => {
-    const sel = document.querySelector(`input[name="q${qi}"]:checked`);
-    item[1].forEach((_, oi) => {
-      const el = document.getElementById(`q${qi}o${oi}`);
-      el.classList.remove("ok", "no");
-      if (oi === item[2]) el.classList.add("ok");
-      else if (sel && +sel.value === oi) el.classList.add("no");
-    });
-    if (sel && +sel.value === item[2]) pts++;
-  });
-  document.getElementById("score").textContent = `Score: ${pts} / ${s.q.length}`;
-}
-load(0);
-</script>
-</body>
-</html>
+  /* <!-- PASSAGE --> GRADE 5 */
+  {
+    g: "GRADE 5 • HISTORICAL ADVENTURE",
+    t: "Lanterns Across the Harbor",
+    p: [
+      "In the autumn of 1777, twelve-year-old Clara lived in a quiet fishing village along the Atlantic coast. Every night, British warships patrolled the dark waters outside the harbor. Clara's father was a brave fisherman who secretly carried food and medicine across the bay to the Continental Army.",
+      "One foggy evening, Clara climbed the rocky hill behind her cottage to watch for her father's boat. Through the mist, she spotted two unfamiliar warships dropping anchor right across the narrow channel. She realized her father would sail straight into a naval <span class='vocab' onclick='def(\"Blockade: Sealing off a port or area to stop ships and supplies from entering or leaving.\")'>blockade</span> when he returned at midnight.",
+      "Knowing there was no time to reach the docks on foot, Clara raced up to the attic window overlooking the bay. She lit a brass oil lantern and held a thick wool blanket in front of the glass. Slowly, she pulled the blanket away to flash the light three times, paused, and flashed it twice—their secret family code for danger.",
+      "For twenty tense minutes, the dark water remained silent. Just as Clara's arms grew tired from holding the heavy blanket, a tiny pinpoint of light flickered twice from the distant cove. Her father had seen the warning and steered safely toward a hidden inlet."
+    ],
+    /* <!-- FORM --> GRADE 5 */
+    q: [
+      ["What secret work did Clara's father do at night?", ["He repaired British warships", "He ferried supplies to the Continental Army", "He built lighthouses along the coast"], 1],
+      ["Why was Clara alarmed when she looked out at the channel?", ["A massive storm was approaching", "Two enemy warships had anchored in her father's path", "Her father's boat was sinking"], 1],
+      ["How did Clara send a warning across the water?", ["She rang the village church bell", "She rowed a canoe out to the ships", "She used a lantern and blanket to flash a secret signal"], 2],
+      ["What did three flashes followed by two flashes mean?", ["Danger—turn back", "Safe to enter the harbor", "Bring more medicine"], 0],
+      ["How did Clara know her father received the message?", ["He shouted from the shoreline", "A faint light flickered back from the cove", "The warships immediately sailed away"], 1]
+    ]
+  },
+
+  /* <!-- PASSAGE --> GRADE 6 */
+  {
+    g: "GRADE 6 • EARTH SCIENCE",
+    t: "Cities Beneath the Canopy",
+    p: [
+      "Tropical rainforests cover less than six percent of Earth's land surface, yet scientists estimate they are home to more than half of the world's plant and animal species. Biologists organize these towering ecosystems into four vertical layers, each with its own sunlight, moisture, and wildlife.",
+      "At the very top, giant trees poke through the main <span class='vocab' onclick='def(\"Canopy: The high, leafy roof formed by the tops of closely spaced trees in a forest.\")'>canopy</span> into the emergent layer, enduring blazing heat and strong winds. Directly below lies the dense canopy, a thick green roof sixty to ninety feet above the ground where toucans, sloths, and tree frogs find abundant fruit and shelter.",
+      "Beneath the canopy is the shadowy understory, where broad-leafed shrubs grow wide to catch every stray beam of light. Finally, down on the dark forest floor, less than two percent of sunlight penetrates the leaves above.",
+      "Despite the gloom, the forest floor is remarkably active. Millions of <span class='vocab' onclick='def(\"Decomposers: Organisms like fungi and bacteria that break down dead plants and animals into nutrients.\")'>decomposers</span>—including fungi, termites, and beetles—rapidly break down fallen leaves and branches, recycling vital nutrients back into the shallow soil to feed the towering trees overhead."
+    ],
+    /* <!-- FORM --> GRADE 6 */
+    q: [
+      ["What fraction of Earth's species live in tropical rainforests?", ["Less than six percent", "More than half", "About two percent"], 1],
+      ["Which layer experiences the strongest winds and brightest sun?", ["The emergent layer", "The understory", "The forest floor"], 0],
+      ["Why do plants in the understory have large, broad leaves?", ["To store extra rainwater", "To capture scarce beams of sunlight", "To protect animals from wind"], 1],
+      ["How much sunlight reaches the rainforest floor?", ["About fifty percent", "Twenty-five percent", "Less than two percent"], 2],
+      ["How do decomposers help the rainforest survive?", ["They recycle dead matter into nutrients for the soil", "They block sunlight from drying the ground", "They carry fruit up to the canopy"], 0]
+    ]
+  },
+
+  /* <!-- PASSAGE --> GRADE 7 */
+  {
+    g: "GRADE 7 • DIGITAL LITERACY",
+    t: "The Algorithms Behind Your Feed",
