@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Reading Hub (Grades 4–8)</title>
+<style>
+  body { font-family: sans-serif; background: #f0f4f8; color: #1e293b; padding: 16px; margin: 0; }
+  .box { max-width: 680px; margin: 0 auto 14px; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
+  h1 { color: #1d4ed8; font-size: 1.3rem; text-align: center; margin: 0 0 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .tab { padding: 8px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .vocab { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 0.95rem; }
+  .q { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+  label { display: block; margin: 5px 0; cursor: pointer; }
+  button.check { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+  .ok { color: #15803d; font-weight: bold; }
+  .no { color: #b91c1c; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Interactive Reading Hub (Grades 4–8)</h1>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="box" id="story"></div>
+
+<div class="box">
+  <h3 style="margin-top:0">Comprehension Check</h3>
+  <form id="quiz"></form>
+  <button type="button" class="check" onclick="gradeQuiz()">Check Answers</button>
+  <p id="score" style="text-align:center;font-weight:bold;"></p>
+</div>
+
+<script>
+const data = {
+  4: {
+    t: "The Secret Life of Honeybees",
+    p: "Inside a busy beehive, thousands of honeybees work together like a well-organized city. The queen bee lays eggs, while worker bees gather nectar from flowers and build wax honeycombs. When a scout bee finds bright flowers, it performs a 'waggle dance' to show the exact direction and distance to the nectar.",
+    v: "<b>Nectar:</b> Sweet liquid in flowers.<br><b>Scout:</b> A bee that searches for food.",
+    q: [
+      { s: "What is the queen bee's main job?", o: ["Gathering nectar", "Laying eggs", "Waggle dancing"], a: 1 },
+      { s: "Why does a scout bee do the waggle dance?", o: ["To show where flowers are", "To cool the hive", "To warn of danger"], a: 0 }
+    ]
+  },
+  5: {
+    t: "Journey to the Mariana Trench",
+    p: "Beneath the Pacific Ocean lies the Mariana Trench, the deepest part of Earth's oceans. Nearly seven miles down, water pressure is over a thousand times greater than at sea level, and sunlight never reaches the floor. Still, bioluminescent fish create their own glowing light to hunt in the dark water.",
+    v: "<b>Bioluminescent:</b> Producing natural light.<br><b>Thrive:</b> To grow well in tough conditions.",
+    q: [
+      { s: "How deep is the Mariana Trench?", o: ["Nearly seven miles", "One hundred feet", "Two miles"], a: 0 },
+      { s: "How do fish hunt in the dark trench?", o: ["Swim to the top", "Make glowing light", "Follow whales"], a: 1 }
+    ]
+  },
+  6: {
+    t: "The Printing Press Revolution",
+    p: "Before the 1440s, books in Europe were copied by hand, making them rare and expensive. Around 1440, Johannes Gutenberg built a printing press with movable metal type. Printers could arrange letters quickly and reuse them, spreading literacy and new ideas across the continent.",
+    v: "<b>Movable type:</b> Reusable letter blocks.<br><b>Literacy:</b> Ability to read and write.",
+    q: [
+      { s: "Why were books rare before the 1440s?", o: ["No paper existed", "They were copied by hand", "Nobody read"], a: 1 },
+      { s: "What happened after Gutenberg's invention?", o: ["Books got heavier", "Literacy spread rapidly", "Handwriting grew"], a: 1 }
+    ]
+  },
+  7: {
+    t: "Urban Heat Islands",
+    p: "Busy city centers often feel warmer than nearby forests. Scientists call this the 'urban heat island' effect. Concrete and asphalt absorb and retain heat from the sun, while cars and air conditioners add extra warmth. Many cities now plant rooftop gardens and parks to cool neighborhoods.",
+    v: "<b>Retain:</b> To hold onto absorbed heat.<br><b>Vegetation:</b> Plants and trees.",
+    q: [
+      { s: "What causes urban heat islands?", o: ["Closer to the sun", "Concrete absorbs heat", "Forests block wind"], a: 1 },
+      { s: "How do cities reduce this heat?", o: ["Wider highways", "Rooftop gardens and parks", "Black roofs"], a: 1 }
+    ]
+  },
+  8: {
+    t: "The Reading Passage: The Whispering Lighthouse of Cape Gray",
+    p: "For three generations, the Miller family had tended the lighthouse on Cape Gray, a jagged finger of rock jutting into the Atlantic Ocean. By 1924, however, automated electric beacons were replacing traditional oil lamps, and twelve-year-old Leo feared his grandfather would soon be the last keeper.Every evening at dusk, Leo climbed the 142 iron steps to the lantern room. His grandfather, Arthur, taught him how to trim the wicks, polish the massive Fresnel lens, and listen to the weather. "A lighthouse doesn't just shine light, Leo," Arthur often said, tapping the thick glass. "It keeps time with the sea."
+    P: "One Tuesday in November, a sudden nor'easter rolled in faster than the telegraph warnings could predict. Freezing rain lashed against the tower, and the wind howled like a freight train. Around midnight, a sharp crack echoed through the stone stairwell, followed by the ominous silence of the foghorn stopping. A falling branch had severed the main power line to the fog signal, and thick mist was rapidly swallowing the coastline.
+    P: ""The light is still burning", Arthur shouted over the gale, "but in fog this dense, ships won't see the beam until they're on the rocks!"Leo remembered the old brass bell mounted on the outer gallery—a backup warning system from before electricity arrived. Without waiting to be asked, he pulled on his oilskin coat, pushed open the heavy iron door into the stinging wind, and gripped the frozen rope attached to the bell's clapper.
+    P: "For four straight hours, Leo pulled the rope in a steady rhythm: clang, pause, clang. His arms burned and his fingers grew numb, yet he kept time with the waves crashing below. Just before dawn, the faint, deep blast of a cargo steamer's horn answered from the gloom, signaling that the vessel had heard the bell and altered its course away from the reef.When the storm finally cleared at sunrise, the coast guard cutter arrived to repair the lines. The captain climbed the tower and shook Leo’s blistered hands. Technology was changing the coast, the captain admitted, but no machine could replace a keeper who refused to give up. observe that distant galaxies spin so fast their visible stars should fly apart, yet they stay intact. Physicists hypothesize that 'dark matter'—an invisible substance that neither emits nor reflects light—provides the gravity holding galaxies together, making up 85% of all matter.",
+    v: "<b>Comprehension</b>,
+    q: [
+      { s: "1. What is the main conflict in the story?", o:["A) Leo does not want to take over the family business from his grandfather.","B) A storm knocks out the foghorn during dense fog, putting nearby ships in danger.","C) The Fresnel lens breaks during a severe November storm.","D) The coast guard tries to shut down the Gray lighthouse permanently."],a:2}
+      { s: "2. Vocabulary in Context: In paragraph 3, what does the word ominous most likely mean?, o:["A) Threatening or signaling trouble","B) Peaceful and quiet","C) Sudden and loud","D) Confusing or mysterious", a:1}
+  }
+};
+
+let cur = "4";
+
+function load(g) {
+  cur = g;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.g === g));
+  const d = data[g];
+  document.getElementById("story").innerHTML = `<h2>Grade ${g}: ${d.t}</h2><p style="line-height:1.6">${d.p}</p><div class="vocab">${d.v}</div>`;
+  document.getElementById("quiz").innerHTML = d.q.map((item, i) => `
+    <div class="q"><b>${i+1}. ${item.s}</b>
+      ${item.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`).join("")}
+      <div id="f${i}"></div>
+    </div>`).join("");
+  document.getElementById("score").textContent = "";
+}
+
+function gradeQuiz() {
+  let right = 0;
+  const qs = data[cur].q;
+  qs.forEach((item, i) => {
+    const pick = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`f${i}`);
+    if (!pick) { fb.innerHTML = "<span class='no'>Pick an answer.</span>"; }
+    else if (+pick.value === item.a) { right++; fb.innerHTML = "<span class='ok'>✓ Correct!</span>"; }
+    else { fb.innerHTML = `<span class='no'>✗ Answer: ${item.o[item.a]}</span>`; }
+  });
+  document.getElementById("score").textContent = `Score: ${right} / ${qs.length}`;
+}
+
+const tabs = document.getElementById("tabs");
+Object.keys(data).forEach(g => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.dataset.g = g; b.textContent = "Grade " + g;
+  b.onclick = () => load(g);
+  tabs.appendChild(b);
+});
+load("4");
+</script>
+</body>
+</html>
