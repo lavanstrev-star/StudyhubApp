@@ -1,387 +1,214 @@
+You can switch grades by tapping the Grade 5–8 buttons at the top, and copy the complete, single-file index.html code below to publish directly on GitHub Pages.
+
+1. Why the other tabs didn't open & how to use them
+
+In your screenshot (avanstrev-star.github.io), the code had unfinished placeholder tags (<!-- PASSAGE -->) and was missing the JavaScript needed to load the stories when you tap the buttons.
+The complete code below fixes that completely. Once you paste it into GitHub, tapping Grade 4, Grade 5, Grade 6, Grade 7, or Grade 8 at the top will instantly switch the story, vocabulary words, and quiz questions.
+
+2. Complete index.html Code for GitHub
+
+Copy everything in the code block below, paste it into your index.html file on GitHub, and commit the changes:
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReadQuest: Grades 4–8 Interactive Reading App</title>
+  <title>Interactive Reading Hub (Grades 4–8)</title>
   <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --secondary: #0ea5e9;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --error: #dc2626;
-      --error-bg: #fee2e2;
-      --vocab-bg: #fef08a;
-      --vocab-border: #eab308;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f0f4f8; color: #1e293b; margin: 0; padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .card { background: #ffffff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    h1 { color: #1d4ed8; font-size: 1.4rem; text-align: center; margin: 0 0 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tab-btn {
+      padding: 8px 16px; border: 1px solid #cbd5e1; background: #f8fafc;
+      border-radius: 8px; cursor: pointer; font-weight: 600; color: #334155;
+      transition: all 0.2s;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 2rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Grade Selector Tabs */
-    .grade-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .grade-btn {
-      background: var(--card);
-      border: 2px solid var(--border);
-      color: var(--text);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .grade-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .grade-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
-    }
-
-    /* Main Card */
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .illustration-box {
-      width: 100%;
-      height: 240px;
-      background: #e0e7ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .illustration-box svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .story-content {
-      padding: 28px;
-    }
-
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .badge {
-      background: #eef2ff;
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .story-title {
-      font-size: 1.75rem;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .story-text p {
-      margin-bottom: 16px;
-      font-size: 1.1rem;
-    }
-
-    /* Interactive Vocabulary Highlight */
-    .vocab-word {
-      background-color: var(--vocab-bg);
-      border-bottom: 2px dashed var(--vocab-border);
-      padding: 0 4px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .vocab-word:hover {
-      background-color: #fde047;
-    }
-
-    .vocab-popup {
-      background: #1e293b;
-      color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 10px;
-      margin: 16px 0;
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .vocab-popup.show {
-      display: block;
-    }
-
-    .vocab-popup strong {
-      color: #fde047;
-      font-size: 1.05rem;
-    }
-
-    /* Vocabulary List Box */
-    .vocab-bank {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 24px;
-    }
-
-    .vocab-bank h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: var(--primary);
-    }
-
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .vocab-item {
-      background: #ffffff;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-
-    /* Quiz Section */
-    .quiz-section {
-      padding: 28px;
-      border-top: 1px solid var(--border);
-      background: #fafafa;
-    }
-
-    .quiz-section h2 {
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-    }
-
-    .question-block {
-      margin-bottom: 22px;
-    }
-
-    .question-text {
-      font-weight: 600;
-      margin-bottom: 10px;
-      font-size: 1.05rem;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .option-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .option-label:hover {
-      border-color: var(--primary);
-    }
-
-    .option-label.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #14532d;
-      font-weight: 600;
-    }
-
-    .option-label.incorrect {
-      background: var(--error-bg);
-      border-color: var(--error);
-      color: #7f1d1d;
-    }
-
+    .tab-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .passage-title { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .passage-text { line-height: 1.7; font-size: 1.05rem; color: #334155; }
+    .vocab-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin-top: 16px; }
+    .vocab-box h3 { margin: 0 0 8px; font-size: 1rem; color: #1e40af; }
+    .vocab-item { margin: 4px 0; font-size: 0.95rem; }
+    .question { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .question p { font-weight: 600; margin: 0 0 8px; }
+    .option { display: block; margin: 6px 0; cursor: pointer; font-size: 0.98rem; }
     .submit-btn {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 14px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s;
+      background: #2563eb; color: #fff; border: none; padding: 12px 20px;
+      border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;
     }
-
-    .submit-btn:hover {
-      background: var(--primary-hover);
-    }
-
-    .score-banner {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .score-banner.show {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .submit-btn:hover { background: #1d4ed8; }
+    .result { margin-top: 14px; font-weight: 700; font-size: 1.05rem; text-align: center; padding: 10px; border-radius: 8px; }
+    .feedback { font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
+    .correct { color: #15803d; }
+    .incorrect { color: #b91c1c; }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <h1>ReadQuest (Grades 4–8)</h1>
-    <p>Select your grade level, click highlighted words for definitions, and complete the quiz.</p>
-  </header>
-
-  <div class="grade-tabs" id="gradeTabs"></div>
-
-  <main class="card" id="appCard">
-    <div class="illustration-box" id="storyImage"></div>
-
-    <div class="story-content">
-      <div class="meta-bar">
-        <span class="badge" id="storyGenre"></span>
-        <span id="readingTime"></span>
-      </div>
-      <h2 class="story-title" id="storyTitle"></h2>
-
-      <div class="vocab-popup" id="vocabPopup">
-        <strong id="popupWord"></strong>: <span id="popupDef"></span>
-      </div>
-
-      <div class="story-text" id="storyText"></div>
-
-      <div class="vocab-bank">
-        <h3>Key Vocabulary (Click any highlighted word in the story or review below)</h3>
-        <div class="vocab-grid" id="vocabGrid"></div>
-      </div>
+  <div class="container">
+    <div class="card">
+      <h1>Interactive Reading Hub (Grades 4–8)</h1>
+      <div class="tabs" id="grade-tabs"></div>
     </div>
 
-    <section class="quiz-section">
-      <h2>Comprehension Check</h2>
-      <div id="quizContainer"></div>
-      <button class="submit-btn" id="submitQuizBtn">Check Answers</button>
-      <div class="score-banner" id="scoreBanner"></div>
-    </section>
-  </main>
-</div>
+    <div class="card" id="passage-card"></div>
 
-<script>
-  const readingData = {
-    4: {
-      gradeLabel: "Grade 4",
-      genre: "Nature & Science",
-      readTime: "3 min read",
-      title: "The Secret Life of Honeybees",
-      svg: `<svg viewBox="0 0 800 260" xmlns="http://w3.org">
-              <defs>
-                <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#bae6fd"/>
-                  <stop offset="100%" stop-color="#fef9c3"/>
-                </linearGradient>
-              </defs>
-              <rect width="800" height="260" fill="url(#sky4)"/>
-              <circle cx="680" cy="60" r="35" fill="#facc15"/>
-              <!-- Honeycomb hexagons -->
-              <g fill="#f59e0b" opacity="0.25" stroke="#d97706" stroke-width="3">
-                <polygon points="100,40 130,23 160,40 160,75 130,92 100,75"/>
-                <polygon points="160,40 190,23 220,40 220,75 190,92 160,75"/>
-                <polygon points="130,92 160,75 190,92 190,127 160,144 130,127"/>
-              </g>
-              <!-- Flower -->
-              <rect x="245" y="150" width="10" height="110" fill="#16a34a"/>
-              <circle cx="250" cy="140" r="28" fill="#f43f5e"/>
-              <circle cx="250" cy="140" r="12" fill="#facc15"/>
-              <!-- Cute Bee -->
-              <ellipse cx="440" cy="125" rx="45" ry="30" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
-              <path d="M425 97 L425 153 M445 96 L445 154 M465 102 L465 148" stroke="#1e293b" stroke-width="6"/>
-              <ellipse cx="430" cy="88" rx="18" ry="12" fill="#ffffff" opacity="0.85" stroke="#94a3b8" stroke-width="2"/>
-              <circle cx="405" cy="118" r="4" fill="#1e293b"/>
-              <path d="M395 110 Q380 95 375 100" fill="none" stroke="#1e293b" stroke-width="3"/>
-            </svg>`,
-      paragraphs: [
-        "Inside a busy beehive, thousands of honeybees work together like a well-organized city. Every bee has an important job to keep the {colony} healthy and safe.",
-        "Worker bees fly from flower to flower collecting sweet liquid called {nectar}. While they drink, yellow dust called {pollen} sticks to their fuzzy legs. When they visit the next flower, some of that dust rubs off, helping plants grow seeds and fruit.",
-        "Back at the hive, bees fan their wings rapidly to dry the nectar until it turns into thick, golden honey. They even communicate where the best flowers are by performing a special figure-eight movement known as the waggle dance!"
-      ],
-      vocab: {
-        colony: "A large group of insects or animals living closely together.",
+    <div class="card">
+      <h2 style="margin-top:0; font-size:1.2rem;">Comprehension Check</h2>
+      <form id="quiz-form"></form>
+      <button type="button" class="submit-btn" onclick="checkAnswers()">Check Answers</button>
+      <div id="score-box" class="result"></div>
+    </div>
+  </div>
 
+  <script>
+    const readingData = {
+      4: {
+        title: "The Secret Life of Honeybees",
+        passage: "Inside a busy beehive, thousands of honeybees work together like a well-organized city. Every bee has a specific job. The queen bee lays eggs, while worker bees gather nectar from flowers, build wax honeycombs, and protect the hive. When a scout bee finds a patch of bright flowers, it returns to the hive and performs a special 'waggle dance.' This dance tells the other bees the exact direction and distance to the sweet nectar.",
+        vocab: [
+          { word: "Nectar", def: "A sweet liquid produced by flowers that bees turn into honey." },
+          { word: "Scout", def: "A bee that searches ahead to find food sources for the hive." }
+        ],
+        questions: [
+          { q: "What is the main job of the queen bee?", options: ["Gathering nectar", "Laying eggs", "Doing the waggle dance"], answer: 1 },
+          { q: "Why does a scout bee perform the waggle dance?", options: ["To show where flowers are located", "To cool down the hive", "To warn of danger"], answer: 0 }
+        ]
+      },
+      5: {
+        title: "Journey to the Mariana Trench",
+        passage: "Far beneath the surface of the Pacific Ocean lies the Mariana Trench, the deepest known part of Earth's oceans. At nearly seven miles down, the water pressure is more than a thousand times greater than at sea level, and sunlight never reaches the ocean floor. Despite these extreme conditions, unique creatures thrive there. Bioluminescent fish create their own glowing light to hunt in the pitch-black water, proving that life can adapt to almost any environment.",
+        vocab: [
+          { word: "Bioluminescent", def: "Able to produce natural light from within a living body." },
+          { word: "Thrive", def: "To grow, develop, or succeed even in difficult conditions." }
+        ],
+        questions: [
+          { q: "How deep is the Mariana Trench?", options: ["Nearly seven miles", "One hundred feet", "About two miles"], answer: 0 },
+          { q: "How do some fish hunt in the dark waters of the trench?", options: ["By swimming to the surface", "By creating their own glowing light", "By following whales"], answer: 1 }
+        ]
+      },
+      6: {
+        title: "The Printing Press Revolution",
+        passage: "Before the mid-1400s, books in Europe were copied entirely by hand, making them rare and expensive. Only wealthy scholars and nobles could afford them. Around 1440, a German inventor named Johannes Gutenberg developed a printing press with movable metal type. Printers could arrange individual letters to stamp pages quickly and reuse the letters for new books. Within decades, millions of books were printed, spreading literacy, scientific ideas, and news across the continent.",
+        vocab: [
+          { word: "Movable type", def: "Individual letter blocks that can be arranged and reused to print text." },
+          { word: "Literacy", def: "The ability to read and write." }
+        ],
+        questions: [
+          { q: "Why were books rare before the 1440s?", options: ["Paper had not been invented", "They had to be copied by hand", "People did not want to read"], answer: 1 },
+          { q: "What was a major effect of Gutenberg's invention?", options: ["Books became too heavy to carry", "Literacy and ideas spread rapidly", "Handwriting became more popular"], answer: 1 }
+        ]
+      },
+      7: {
+        title: "Urban Heat Islands",
+        passage: "Have you ever noticed that a bustling city center feels noticeably warmer than a nearby forest or farmland? Scientists call this the 'urban heat island' effect. Concrete, asphalt, and dark rooftops absorb and retain heat from the sun far more than natural vegetation does. Additionally, cars, air conditioners, and factories release extra warmth into the air. To combat rising urban temperatures, many cities are planting rooftop gardens and expanding public parks to naturally cool neighborhoods.",
+        vocab: [
+          { word: "Retain", def: "To hold onto or keep absorbed heat or moisture." },
+          { word: "Vegetation", def: "Plants, trees, and greenery found in an area." }
+        ],
+        questions: [
+          { q: "What is the primary cause of the urban heat island effect?", options: ["Cities are closer to the sun", "Concrete and asphalt absorb and hold heat", "Forests block cool winds"], answer: 1 },
+          { q: "How are cities working to reduce this effect?", options: ["Building wider highways", "Planting rooftop gardens and parks", "Painting buildings black"], answer: 1 }
+        ]
+      },
+      8: {
+        title: "The Enigma of Dark Matter",
+        passage: "When astronomers observe distant galaxies spinning through space, they encounter a cosmic puzzle: galaxies rotate so rapidly that their visible stars and gas should fly apart. Yet they remain intact. To explain this gravitational glue, physicists hypothesize the existence of 'dark matter'—an invisible substance that neither emits nor reflects light. Although dark matter cannot be seen directly with telescopes, its gravitational pull on visible matter indicates that it makes up roughly 85 percent of all matter in the universe.",
+        vocab: [
+          { word: "Hypothesize", def: "To propose an explanation based on limited evidence as a starting point for investigation." },
+          { word: "Emits", def: "Sends out or produces light, heat, or energy." }
+        ],
+        questions: [
+          { q: "Why do scientists believe dark matter exists?", options: ["They can see it through powerful telescopes", "Its gravity holds fast-spinning galaxies together", "It glows brightly in deep space"], answer: 1 },
+          { q: "Approximately how much of the universe's matter is dark matter?", options: ["15 percent", "50 percent", "85 percent"], answer: 2 }
+        ]
+      }
+    };
+
+    let currentGrade = 4;
+
+    function initApp() {
+      const tabContainer = document.getElementById("grade-tabs");
+      [4, 5, 6, 7, 8].forEach(grade => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (grade === currentGrade ? " active" : "");
+        btn.textContent = "Grade " + grade;
+        btn.onclick = () => selectGrade(grade);
+        tabContainer.appendChild(btn);
+      });
+      renderGrade(currentGrade);
+    }
+
+    function selectGrade(grade) {
+      currentGrade = grade;
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx + 4 === grade);
+      });
+      renderGrade(grade);
+    }
+
+    function renderGrade(grade) {
+      const data = readingData[grade];
+      document.getElementById("score-box").textContent = "";
+      document.getElementById("score-box").style.background = "transparent";
+
+      const vocabHTML = data.vocab.map(v => `<div class="vocab-item"><strong>${v.word}:</strong> ${v.def}</div>`).join("");
+      document.getElementById("passage-card").innerHTML = `
+        <h2 class="passage-title">Grade ${grade}: ${data.title}</h2>
+        <p class="passage-text">${data.passage}</p>
+        <div class="vocab-box">
+          <h3>Key Vocabulary</h3>
+          ${vocabHTML}
+        </div>
+      `;
+
+      const form = document.getElementById("quiz-form");
+Use code with caution.
+form.innerHTML = data.questions.map((item, qIndex) => `
+\({qIndex + 1}. \){item.q}
+${item.options.map((opt, oIndex) => `
+).join("")} <div class="feedback" id="feedback-${qIndex}"></div> </div> ).join("");
+}
+function checkAnswers() {
+const questions = readingData[currentGrade].questions;
+let score = 0;
+questions.forEach((item, qIndex) => {
+const selected = document.querySelector(input[name="q${qIndex}"]:checked);
+const feedbackEl = document.getElementById(feedback-${qIndex});
+if (!selected) {
+feedbackEl.textContent = "Please select an answer.";
+feedbackEl.className = "feedback incorrect";
+} else if (parseInt(selected.value) === item.answer) {
+score++;
+feedbackEl.textContent = "✓ Correct!";
+feedbackEl.className = "feedback correct";
+} else {
+feedbackEl.textContent = ✗ Incorrect. Correct answer: ${item.options[item.answer]};
+feedbackEl.className = "feedback incorrect";
+}
+});
+const scoreBox = document.getElementById("score-box");
+scoreBox.textContent = You scored ${score} out of ${questions.length}!;
+scoreBox.style.background = score === questions.length ? "#dcfce7" : "#fef9c3";
+}
+initApp();
+
+
+
+### How to update it on GitHub:
+1. Open your repository on GitHub (`avanstrev-star.github.io`).
+2. Click on your **`index.html`** file and click the **pencil icon (Edit this file)**.
+3. Select all the old text, delete it, and paste the new code above.
+4. Click **Commit changes**—your live site will update within 1–2 minutes.
+
+<FollowUp>
+If you want to expand the code before publishing, let me know:
+* Adding **more passages or stories** to each grade tab
+* Adding a **timer or reading speed tracker**
+* Customizing the **colors, fonts, or school/class title**
+
+I can update the `index.html` code with those features.
+</FollowUp>
